@@ -1,0 +1,191 @@
+{
+  "settings": {
+    "languages": [
+      "en"
+    ],
+    "forceNER": true,
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "en"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "en": {
+        "settings": {
+          "locale": "en",
+          "trainByDomain": false,
+          "tag": "domain-manager-en",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "%task%,creat,task": {
+            "intent": "task.create",
+            "domain": "default"
+          },
+          "%task%,add,task": {
+            "intent": "task.create",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "task.create": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "create task %task%",
+            "intent": "task.create"
+          },
+          {
+            "domain": "default",
+            "utterance": "add task %task%",
+            "intent": "task.create"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "en",
+              "tag": "nlu-en",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "creat": 1,
+              "task": 1,
+              "%task%": 1,
+              "add": 1
+            },
+            "intents": {
+              "task.create": 1
+            },
+            "intentFeatures": {
+              "task.create": {
+                "creat": 1,
+                "task": 1,
+                "%task%": 1,
+                "add": 1
+              }
+            },
+            "featuresToIntent": {
+              "creat": [
+                "task.create"
+              ],
+              "task": [
+                "task.create"
+              ],
+              "%task%": [
+                "task.create"
+              ],
+              "add": [
+                "task.create"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "en",
+                "tag": "nlu-en",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "creat",
+                "task",
+                "%task%",
+                "add"
+              ],
+              "intents": [
+                "task.create"
+              ],
+              "perceptrons": [
+                [
+                  2.295708179473877,
+                  4.7599687576293945,
+                  4.7599687576293945,
+                  2.462101459503174,
+                  2.3786898141651815
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "en",
+        "create task %task%"
+      ],
+      [
+        "en",
+        "add task %task%"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {
+      "en": {
+        "task.create": [
+          {
+            "answer": "Task added successfully"
+          }
+        ]
+      }
+    }
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {
+    "task.create": {
+      "task": {
+        "intent": "task.create",
+        "entity": "task",
+        "mandatory": false,
+        "locales": {}
+      }
+    }
+  }
+}
